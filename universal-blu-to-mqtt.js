@@ -24,6 +24,19 @@ Here is the summary of how it works:
  */
 
 
+// List of allowed device MAC addresses
+const AllowedMacs = [
+  // Gateway 1
+  "7c:c6:b6:73:fd:a4", // BLU HT 1-1
+  "7c:c6:b6:9f:39:1a", // BLU HT 1-2
+  "0c:ef:f6:02:de:e7", // BLU HT 1-3
+  "7c:c6:b6:76:fd:f6", // BLU HT 1-4
+  // Gateway 2
+  "7c:c6:b6:9f:78:e5", // BLU HT 2-1
+  "7c:c6:b6:74:75:59", // BLU HT 2-2
+  "0c:ef:f6:02:b9:bf", // BLU HT 2-3
+];
+
 // *********************** Decoding Method ***********************
 const uint8 = 0;
 const int8 = 1;
@@ -165,6 +178,7 @@ function scanCB(ev, res) {
   const addr = res.addr; // Get devive's MAC address
   if (typeof res.service_data === 'undefined' || typeof res.service_data[BTHOME_SVC_ID_STR] === 'undefined') return;
   if (typeof addr === 'undefined') return; // If the device addredd is empty, return
+  if (AllowedMacs.indexOf(addr) === -1) return;  // Device's MAC is not in the AllowedMacs list
 
   try {
     const decodeData = BTHomeDecoder.unpack(res.service_data[BTHOME_SVC_ID_STR]); // Decode service data
