@@ -27,12 +27,12 @@ Here is the summary of how it works:
 // List of allowed device MAC addresses
 const AllowedMacs = [
   // Gateway 1
-  "7c:c6:b6:73:fd:a4", // BLU HT 1-1
+  "7c:c6:b6:9f:78:e5", // BLU HT 1-1
   "7c:c6:b6:9f:39:1a", // BLU HT 1-2
   "0c:ef:f6:02:de:e7", // BLU HT 1-3
   "7c:c6:b6:76:fd:f6", // BLU HT 1-4
   // Gateway 2
-  "7c:c6:b6:9f:78:e5", // BLU HT 2-1
+  "f4:01:cc:21:d0:f9", // BLU HT Display
   "7c:c6:b6:74:75:59", // BLU HT 2-2
   "0c:ef:f6:02:b9:bf", // BLU HT 2-3
 ];
