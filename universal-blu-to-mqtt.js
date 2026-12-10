@@ -44,26 +44,122 @@ const uint16 = 2;
 const int16 = 3;
 const uint24 = 4;
 const int24 = 5;
+const uint32 = 6;
+const int32 = 7;
 
-// The BTH object defines the structure of the BTHome data
+// The BTH object defines the structure of the BTHome data. Complete
+// table from the BTHome v2 spec (bthome.io/format): every fixed-size
+// object, so a device that sends more than the classic
+// pid/battery/humidity/temperature quadruple (e.g. the BLU H&T
+// Display, which inserts a low-battery flag) decodes fully instead of
+// truncating at the first unknown object.
 const BTH = {
   0x00: { n: "pid", t: uint8 },
   0x01: { n: "battery", t: uint8, u: "%" },
   0x02: { n: "temperature", t: int16, f: 0.01, u: "tC" },
   0x03: { n: "humidity", t: uint16, f: 0.01, u: "%" },
+  0x04: { n: "pressure", t: uint24, f: 0.01, u: "hPa" },
   0x05: { n: "illuminance", t: uint24, f: 0.01 },
+  0x06: { n: "mass_kg", t: uint16, f: 0.01, u: "kg" },
+  0x07: { n: "mass_lb", t: uint16, f: 0.01, u: "lb" },
+  0x08: { n: "dewpoint", t: int16, f: 0.01, u: "tC" },
+  0x09: { n: "count8", t: uint8 },
+  0x0a: { n: "energy_24", t: uint24, f: 0.001, u: "kWh" },
+  0x0b: { n: "power_24", t: uint24, f: 0.01, u: "W" },
+  0x0c: { n: "voltage_16", t: uint16, f: 0.001, u: "V" },
+  0x0d: { n: "pm25", t: uint16, u: "ug/m3" },
+  0x0e: { n: "pm10", t: uint16, u: "ug/m3" },
+  0x0f: { n: "generic_boolean", t: uint8 },
+  0x10: { n: "power_state", t: uint8 },
+  0x11: { n: "opening", t: uint8 },
+  0x12: { n: "co2", t: uint16, u: "ppm" },
+  0x13: { n: "tvoc", t: uint16, u: "ug/m3" },
+  0x14: { n: "moisture_16", t: uint16, f: 0.01, u: "%" },
+  0x15: { n: "battery_low", t: uint8 },
+  0x16: { n: "battery_charging", t: uint8 },
+  0x17: { n: "carbon_monoxide", t: uint8 },
+  0x18: { n: "cold", t: uint8 },
+  0x19: { n: "connectivity", t: uint8 },
+  0x1a: { n: "door", t: uint8 },
+  0x1b: { n: "garage_door", t: uint8 },
+  0x1c: { n: "gas", t: uint8 },
+  0x1d: { n: "heat", t: uint8 },
+  0x1e: { n: "light", t: uint8 },
+  0x1f: { n: "lock", t: uint8 },
+  0x20: { n: "moisture_detected", t: uint8 },
   0x21: { n: "motion", t: uint8 },
+  0x22: { n: "moving", t: uint8 },
+  0x23: { n: "occupancy", t: uint8 },
+  0x24: { n: "plug", t: uint8 },
+  0x25: { n: "presence", t: uint8 },
+  0x26: { n: "problem", t: uint8 },
+  0x27: { n: "running", t: uint8 },
+  0x28: { n: "safety", t: uint8 },
+  0x29: { n: "smoke", t: uint8 },
+  0x2a: { n: "sound", t: uint8 },
+  0x2b: { n: "tamper", t: uint8 },
+  0x2c: { n: "vibration", t: uint8 },
   0x2d: { n: "window", t: uint8 },
   0x2e: { n: "humidity", t: uint8, u: "%" },
+  0x2f: { n: "moisture", t: uint8, u: "%" },
   0x3a: { n: "button", t: uint8 },
+  0x3c: { n: "dimmer", t: uint16 },
+  0x3d: { n: "count16", t: uint16 },
+  0x3e: { n: "count32", t: uint32 },
   0x3f: { n: "rotation", t: int16, f: 0.1 },
+  0x40: { n: "distance_mm", t: uint16, u: "mm" },
+  0x41: { n: "distance_m", t: uint16, f: 0.1, u: "m" },
+  0x42: { n: "duration", t: uint24, f: 0.001, u: "s" },
+  0x43: { n: "current", t: uint16, f: 0.001, u: "A" },
+  0x44: { n: "speed", t: uint16, f: 0.01, u: "m/s" },
   0x45: { n: "temperature", t: int16, f: 0.1, u: "tC" },
+  0x46: { n: "uv_index", t: uint8, f: 0.1 },
+  0x47: { n: "volume_16", t: uint16, f: 0.1, u: "L" },
+  0x48: { n: "volume_ml", t: uint16, u: "mL" },
+  0x49: { n: "volume_flow_rate", t: uint16, f: 0.001, u: "m3/h" },
+  0x4a: { n: "voltage_01", t: uint16, f: 0.1, u: "V" },
+  0x4b: { n: "gas_24", t: uint24, f: 0.001, u: "m3" },
+  0x4c: { n: "gas_32", t: uint32, f: 0.001, u: "m3" },
+  0x4d: { n: "energy_32", t: uint32, f: 0.001, u: "kWh" },
+  0x4e: { n: "volume_32", t: uint32, f: 0.001, u: "L" },
+  0x4f: { n: "water", t: uint32, f: 0.001, u: "L" },
+  0x50: { n: "timestamp", t: uint32 },
+  0x51: { n: "acceleration", t: uint16, f: 0.001, u: "m/s2" },
+  0x52: { n: "gyroscope", t: uint16, f: 0.001, u: "deg/s" },
+  0x55: { n: "volume_storage", t: uint32, f: 0.001, u: "L" },
+  0x56: { n: "conductivity", t: uint16, u: "uS/cm" },
+  0x57: { n: "temperature_1", t: int8, u: "tC" },
+  0x58: { n: "temperature_035", t: int8, f: 0.35, u: "tC" },
+  0x59: { n: "count_s8", t: int8 },
+  0x5a: { n: "count_s16", t: int16 },
+  0x5b: { n: "count_s32", t: int32 },
+  0x5c: { n: "power_s32", t: int32, f: 0.01, u: "W" },
+  0x5d: { n: "current_s16", t: int16, f: 0.001, u: "A" },
+  0x5e: { n: "direction", t: uint16, f: 0.01, u: "deg" },
+  0x5f: { n: "precipitation", t: uint16, f: 0.1, u: "mm" },
+  0x60: { n: "channel", t: uint8 },
+  0x61: { n: "rotational_speed", t: uint16, u: "rpm" },
+  0x62: { n: "speed_s32", t: int32, f: 0.000001, u: "m/s" },
+  0x63: { n: "acceleration_s32", t: int32, f: 0.000001, u: "m/s2" },
+  0x64: { n: "light_level", t: uint8 },
+  0x65: { n: "settings_revision", t: uint8 },
+  0x66: { n: "frequency", t: uint16, f: 0.01, u: "Hz" },
+  0x67: { n: "progress", t: uint8, u: "%" },
+  0xf0: { n: "device_type_id", t: uint16 },
+  0xf1: { n: "firmware_version", t: uint32 },
+  0xf2: { n: "firmware_version_24", t: uint24 },
 };
+
+// Variable-length objects (text, raw): the byte after the object id
+// holds the payload length. Skipped with their length; the payload is
+// not decoded. (Command objects 0x3b are rare and not handled.)
+const BTH_VARIABLE = [0x53, 0x54];
 
 function getByteSize(type) {
   if (type === uint8 || type === int8) return 1;
   if (type === uint16 || type === int16) return 2;
   if (type === uint24 || type === int24) return 3;
+  if (type === uint32 || type === int32) return 4;
   //impossible as advertisements are much smaller;
   return 255;
 }
@@ -94,6 +190,15 @@ const BTHomeDecoder = {
   getInt24LE: function (buffer) {
     return this.utoi(this.getUInt24LE(buffer), 24);
   },
+  getUInt32LE: function (buffer) {
+    return (
+      ((buffer.at(3) * 0x1000000) +
+        ((buffer.at(2) << 16) | (buffer.at(1) << 8) | buffer.at(0))) >>> 0
+    );
+  },
+  getInt32LE: function (buffer) {
+    return this.utoi(this.getUInt32LE(buffer), 32);
+  },
   getBufValue: function (type, buffer) {
     if (buffer.length < getByteSize(type)) return null;
     let res = null;
@@ -103,6 +208,8 @@ const BTHomeDecoder = {
     if (type === int16) res = this.getInt16LE(buffer);
     if (type === uint24) res = this.getUInt24LE(buffer);
     if (type === int24) res = this.getInt24LE(buffer);
+    if (type === uint32) res = this.getUInt32LE(buffer);
+    if (type === int32) res = this.getInt32LE(buffer);
     return res;
   },
 
@@ -122,9 +229,18 @@ const BTHomeDecoder = {
     let _bth;
     let _value;
     while (buffer.length > 0) {
+      // variable-length objects: skip with their length byte
+      if (BTH_VARIABLE.indexOf(buffer.at(0)) !== -1 && buffer.length > 1) {
+        buffer = buffer.slice(2 + buffer.at(1));
+        continue;
+      }
       _bth = BTH[buffer.at(0)];
       if (typeof _bth === "undefined") {
-        console.log("BTH: Unknown type");
+        // Unknown object: keep decoding impossible (unknown size), but
+        // report the id so it is visible in MQTT/InfluxDB, not just in
+        // the gateway console.
+        console.log("BTH: Unknown type 0x" + buffer.at(0).toString(16));
+        result["unknown_object"] = "0x" + buffer.at(0).toString(16);
         break;
       }
       buffer = buffer.slice(1);
